@@ -100,8 +100,25 @@ def e(self, op):
 
 LazyBuffer.e = e
 
-# Step 8 - lazybuffer_binary_e (not yet solved)
-# TODO: implement
+# Step 8 - lazybuffer_binary_e
+def lazybuffer_binary_e(self, op, other):
+    x, y = self._np, other._np
+    if op == BinaryOps.ADD:
+        res = x + y
+    elif op == BinaryOps.SUB:
+        res = x - y
+    elif op == BinaryOps.MUL:
+        res = x * y
+    elif op == BinaryOps.DIV:
+        res = x / y
+    elif op == BinaryOps.CMPLT:
+        res = (x < y).astype(x.dtype)
+    elif op == BinaryOps.MAX:
+        res = np.maximum(x, y)
+    else:
+        raise NotImplementedError(f"Unsupported binary op: {op}")
+
+    return LazyBuffer(res.astype(x.dtype, copy=False))
 
 # Step 9 - lazybuffer_r (not yet solved)
 # TODO: implement
