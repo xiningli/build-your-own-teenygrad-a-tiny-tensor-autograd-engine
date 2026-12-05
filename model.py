@@ -19,8 +19,36 @@ def argsort(values):
     # TODO: Return the indices that would sort values in ascending order.
     return sorted(list(range(len(values))), key=lambda i: values[i])
 
-# Step 3 - make_op_enums (not yet solved)
-# TODO: implement
+# Step 3 - make_op_enums
+from enum import Enum, auto
+
+class UnaryOps(Enum):
+    NEG = auto()
+    RELU = auto()
+    LOG = auto()
+    EXP = auto()
+    SQRT = auto()
+    SIGMOID = auto()
+
+class BinaryOps(Enum):
+    ADD = auto()
+    SUB = auto()
+    MUL = auto()
+    DIV = auto()
+    CMPLT = auto()
+    MAX = auto()
+
+class ReduceOps(Enum):
+    SUM = auto()
+    MAX = auto()
+
+class MovementOps(Enum):
+    RESHAPE = auto()
+    EXPAND = auto()
+    PERMUTE = auto()
+
+def make_op_enums():
+    return UnaryOps, BinaryOps, ReduceOps, MovementOps
 
 # Step 4 - LazyBuffer (not yet solved)
 # TODO: implement
