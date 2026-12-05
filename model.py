@@ -71,8 +71,34 @@ def rand(shape, seed=None):
 
 LazyBuffer.const = staticmethod(const)
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+import numpy as np
+
+
+def e(self, op):
+  # 获取底层数组（请根据你前面 step 4 中 LazyBuffer 实际存储数组的属性名调整，常见为 self.np 或 self._np）
+  x = self._np
+
+  if op == UnaryOps.NEG:
+    res = -x
+  elif op == UnaryOps.RELU:
+    res = np.maximum(x, 0)
+  elif op == UnaryOps.LOG:
+    res = np.log(x)
+  elif op == UnaryOps.EXP:
+    res = np.exp(x)
+  elif op == UnaryOps.SQRT:
+    res = np.sqrt(x)
+  elif op == UnaryOps.SIGMOID:
+    res = 1.0 / (1.0 + np.exp(-x))
+  else:
+    raise NotImplementedError(f"Unsupported unary op: {op}")
+
+  # 保持 dtype（如 float32）一致并包装为全新的 LazyBuffer，不修改原 buffer
+  return LazyBuffer(res)
+
+
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
