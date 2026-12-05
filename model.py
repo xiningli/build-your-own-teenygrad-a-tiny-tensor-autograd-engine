@@ -17,7 +17,7 @@ def prod(shape):
 # Step 2 - argsort
 def argsort(values):
     # TODO: Return the indices that would sort values in ascending order.
-    return sorted(range(len(values)), key=lambda i: values[i])
+    return sorted(list(range(len(values))), key=lambda i: values[i])
 
 # Step 3 - make_op_enums (not yet solved)
 # TODO: implement
